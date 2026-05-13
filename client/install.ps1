@@ -13,7 +13,7 @@
     Ruta a un connection.json alternativo. Por defecto usa client/config/connection.json
     relativo al directorio del script.
 
-.PARAMETER PasswordFilePath
+.PARAMETER VncAuthFile
     Ruta absoluta al archivo .passwd binario VNC. Por defecto usa el path resuelto
     desde connection.json.
 
@@ -36,7 +36,7 @@
 [CmdletBinding()]
 param(
     [string]$ConfigPath,
-    [string]$PasswordFilePath
+    [string]$VncAuthFile
 )
 
 $ErrorActionPreference = "Stop"
@@ -68,16 +68,16 @@ Write-Info "host=$($config.host)  port=$($config.port)  user=$($config.linuxUser
 Write-Step "1/6" "Verificando prerequisites..."
 Assert-Winget | Out-Null
 
-if (-not $PasswordFilePath) {
-    $PasswordFilePath = Join-Path $repoRoot $config.viewer.passwordFile
+if (-not $VncAuthFile) {
+    $VncAuthFile = Join-Path $repoRoot $config.viewer.passwordFile
 }
-if (-not (Test-Path $PasswordFilePath)) {
-    Write-Fail "Falta archivo de password VNC: $PasswordFilePath"
+if (-not (Test-Path $VncAuthFile)) {
+    Write-Fail "Falta archivo de password VNC: $VncAuthFile"
     Write-Info "El password se genera en el servidor con 'x11vnc -storepasswd <password> <file>'."
-    Write-Info "Copialo a $PasswordFilePath y vuelve a ejecutar."
+    Write-Info "Copialo a $VncAuthFile y vuelve a ejecutar."
     exit 1
 }
-Write-OK "password file presente: $PasswordFilePath"
+Write-OK "password file presente: $VncAuthFile"
 
 # ----- Step 2: TigerVNC -----
 Write-Step "2/6" "Instalando TigerVNC viewer..."
@@ -92,7 +92,7 @@ Write-Step "4/6" "Verificando el archivo de password local..."
 # El password file ya esta en client/secrets/ dentro del repo clonado.
 # No movemos a %USERPROFILE%; usamos directamente la ubicacion del repo,
 # asi el .lnk apunta a un path estable junto a su config.
-Write-OK "usando in-place: $PasswordFilePath"
+Write-OK "usando in-place: $VncAuthFile"
 
 # ----- Step 5: find vncviewer.exe -----
 Write-Step "5/6" "Buscando vncviewer.exe..."
@@ -104,7 +104,7 @@ Write-Step "6/6" "Creando acceso directo en el Desktop..."
 $lnk = New-LookerShortcut `
     -ShortcutName $config.shortcutName `
     -VncViewerPath $vncPath `
-    -PasswordFilePath $PasswordFilePath `
+    -VncAuthFile $VncAuthFile `
     -VncHost $config.host `
     -Port $config.port `
     -FullScreen $config.viewer.fullScreen `

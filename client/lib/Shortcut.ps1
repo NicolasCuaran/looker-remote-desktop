@@ -33,7 +33,7 @@ function New-LookerShortcut {
     .PARAMETER VncViewerPath
         Ruta absoluta a vncviewer.exe.
 
-    .PARAMETER PasswordFilePath
+    .PARAMETER VncAuthFile
         Ruta absoluta al archivo binario de password VNC (formato TigerVNC).
 
     .PARAMETER VncHost
@@ -53,7 +53,7 @@ function New-LookerShortcut {
     param(
         [Parameter(Mandatory)][string]$ShortcutName,
         [Parameter(Mandatory)][string]$VncViewerPath,
-        [Parameter(Mandatory)][string]$PasswordFilePath,
+        [Parameter(Mandatory)][string]$VncAuthFile,
         [Parameter(Mandatory)][string]$VncHost,
         [int]$Port = 5900,
         [bool]$FullScreen = $true,
@@ -64,7 +64,7 @@ function New-LookerShortcut {
     $lnkPath = Join-Path $desktop ($ShortcutName + ".lnk")
 
     $argsList = @(
-        '-PasswordFile="' + $PasswordFilePath + '"'
+        '-PasswordFile="' + $VncAuthFile + '"'
     )
     if ($FullScreen)   { $argsList += '-FullScreen=1' }
     if ($RemoteResize) { $argsList += '-RemoteResize=1' }
