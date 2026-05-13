@@ -33,10 +33,10 @@ function New-LookerShortcut {
     .PARAMETER VncViewerPath
         Ruta absoluta a vncviewer.exe.
 
-    .PARAMETER PasswordFile
+    .PARAMETER PasswordFilePath
         Ruta absoluta al archivo binario de password VNC (formato TigerVNC).
 
-    .PARAMETER Host
+    .PARAMETER VncHost
         IP o hostname del servidor VNC (la Jetson).
 
     .PARAMETER Port
@@ -49,12 +49,12 @@ function New-LookerShortcut {
         Ajustar viewer si el server cambia de resolucion (util si en el futuro
         se conecta un HDMI dummy plug al Jetson).
     #>
-    [CmdletBinding()]
+    [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Low')]
     param(
         [Parameter(Mandatory)][string]$ShortcutName,
         [Parameter(Mandatory)][string]$VncViewerPath,
-        [Parameter(Mandatory)][string]$PasswordFile,
-        [Parameter(Mandatory)][string]$Host,
+        [Parameter(Mandatory)][string]$PasswordFilePath,
+        [Parameter(Mandatory)][string]$VncHost,
         [int]$Port = 5900,
         [bool]$FullScreen = $true,
         [bool]$RemoteResize = $true
@@ -64,11 +64,15 @@ function New-LookerShortcut {
     $lnkPath = Join-Path $desktop ($ShortcutName + ".lnk")
 
     $argsList = @(
-        '-PasswordFile="' + $PasswordFile + '"'
+        '-PasswordFile="' + $PasswordFilePath + '"'
     )
     if ($FullScreen)   { $argsList += '-FullScreen=1' }
     if ($RemoteResize) { $argsList += '-RemoteResize=1' }
-    $argsList += "$($Host)::$($Port)"
+    $argsList += "$($VncHost)::$($Port)"
+
+    if (-not $PSCmdlet.ShouldProcess($lnkPath, 'Create or overwrite Desktop shortcut')) {
+        return $lnkPath
+    }
 
     $ws  = New-Object -ComObject WScript.Shell
     $lnk = $ws.CreateShortcut($lnkPath)
@@ -76,7 +80,7 @@ function New-LookerShortcut {
     $lnk.Arguments        = ($argsList -join ' ')
     $lnk.WorkingDirectory = Split-Path -Parent $VncViewerPath
     $lnk.IconLocation     = $VncViewerPath + ',0'
-    $lnk.Description      = "Looker - acceso remoto a $Host via Tailscale (TigerVNC)"
+    $lnk.Description      = "Looker - acceso remoto a $VncHost via Tailscale (TigerVNC)"
     $lnk.WindowStyle      = 1
     $lnk.Save()
 

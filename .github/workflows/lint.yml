@@ -29,7 +29,8 @@ jobs:
       - name: Run analyzer
         shell: pwsh
         run: |
-          $results = Invoke-ScriptAnalyzer -Path ./client -Recurse -Severity Warning,Error
+          $results = Invoke-ScriptAnalyzer -Path ./client -Recurse `
+            -Settings ./PSScriptAnalyzerSettings.psd1
           if ($results) {
             $results | Format-Table -AutoSize
             exit 1
