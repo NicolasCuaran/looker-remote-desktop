@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Looker - disable screen blanking
+Comment=Keeps the X server display awake so the VNC client always sees the desktop (not a black DPMS frame).
+Exec=sh -c "sleep 4 && xset s off && xset -dpms && xset s noblank"
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

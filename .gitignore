@@ -1,0 +1,56 @@
+# =============================================================================
+# Looker - gitignore
+# =============================================================================
+
+# --- Secrets (NEVER commit) -------------------------------------------------
+# VNC password file (binary hash, owner-specific).
+client/secrets/*.passwd
+client/secrets/*.pass
+
+# Per-instance config that contains the owner's host IPs.
+# Keep connection.example.json checked-in as the template.
+client/config/connection.json
+
+# Generic credential files (.env, .secrets, etc.)
+*.env
+!*.env.example
+.envrc
+credentials.env
+credentials.env.local
+
+# --- OS detritus ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# --- Editor / IDE -----------------------------------------------------------
+.idea/
+.vscode/
+*.code-workspace
+*.iml
+
+# --- Build / dist -----------------------------------------------------------
+build/
+dist/
+out/
+*.zip
+*.tar.gz
+!docs/images/*.zip
+
+# --- Logs -------------------------------------------------------------------
+*.log
+logs/
+
+# --- Python (in case docs are extended with scripts) ------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- PowerShell -------------------------------------------------------------
+*.ps1xml
+
+# --- Tailscale state (do not commit) ----------------------------------------
+tailscale.state

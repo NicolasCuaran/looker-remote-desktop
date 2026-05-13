@@ -1,0 +1,13 @@
+{
+  "_comment": "Template para Looker. Copia este archivo a connection.json y rellena con tus datos. connection.json esta en .gitignore y NO se sube al repo.",
+  "host": "100.100.166.120",
+  "hostname": "jetson-nano",
+  "port": 5900,
+  "linuxUser": "jetson",
+  "shortcutName": "Jetson Nano",
+  "viewer": {
+    "fullScreen": true,
+    "remoteResize": true,
+    "passwordFile": "client/secrets/jetson-vnc.passwd"
+  }
+}
