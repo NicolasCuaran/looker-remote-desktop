@@ -1,7 +1,8 @@
 # shellcheck shell=bash
+#
 # Looker - shared shell helpers. Source from install-server.sh / uninstall-server.sh.
-# This file is not meant to be executed directly; the shell directive above tells
-# shellcheck to validate it as bash without a shebang.
+# This file has no shebang because it is meant to be sourced, not executed.
+# The directive on line 1 tells the linter to treat the file as bash.
 
 # Colors (no-op if stdout is not a tty)
 if [ -t 1 ]; then
